@@ -359,3 +359,8 @@
   name: Kakao Entertainment
   url: https://www.kakaoent.com
   wikipedia: https://en.wikipedia.org/wiki/Kakao_Entertainment
+
+- id: suno
+  name: Suno
+  url: https://suno.com
+  wikipedia: https://en.wikipedia.org/wiki/Suno_AI
