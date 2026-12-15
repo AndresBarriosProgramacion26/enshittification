@@ -4,7 +4,7 @@
   "name": "CPI-U, all items, US city average, not seasonally adjusted",
   "source": "https://data.bls.gov/timeseries/CUUR0000SA0",
   "licence": "Public domain, US Bureau of Labor Statistics",
-  "updated": "2026-12-07",
+  "updated": "2026-12-15",
   "monthly": {
     "2005-01": 190.7,
     "2005-02": 191.8,
@@ -267,6 +267,7 @@
     "2026-07": 333.918,
     "2026-08": 334.98,
     "2026-09": 336.94,
-    "2026-10": 337.511
+    "2026-10": 337.511,
+    "2026-11": 336.04
   }
 }
