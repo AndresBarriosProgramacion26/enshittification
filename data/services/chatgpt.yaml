@@ -165,7 +165,7 @@ changes:
         publisher: OpenAI Help Center
         kind: primary
         published: 2026-12-14
-        archive: pending
+        archive: https://web.archive.org/web/20261216044238/https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt
         quote: >-
           To use higher reasoning, advanced models, or Codex again, you can wait for your allowance
           to reset, upgrade your plan, or buy credits for eligible features where available.
@@ -173,7 +173,7 @@ changes:
         publisher: OpenAI Help Center
         kind: primary
         published: 2026-12-14
-        archive: pending
+        archive: https://web.archive.org/web/20261216044238/https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt
         quote: >-
           We expect the vast majority of people won’t need to wait for a reset more often than before.
     added: 2026-12-16
