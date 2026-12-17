@@ -13,30 +13,20 @@ export interface Index {
   }[];
 }
 
-/** Cache a successful index, share in-flight requests and retry on the next call after a failure. */
+/** Loads the search index once, and tries again on the next call if that fails */
 export function createSearchIndexLoader(
   onIndex: (index: Index) => void,
   request = () => fetch('/search.json')
 ) {
   let loading: Promise<void> | undefined;
   return () =>
-    (loading ??= Promise.resolve()
-      .then(request)
-      .then(async (response) => {
+    (loading ??= request()
+      .then((response) => {
         if (!response.ok) throw new Error('Search index unavailable');
-        const found = (await response.json()) as Partial<Index> | null;
-        if (
-          !found ||
-          !Array.isArray(found.services) ||
-          !Array.isArray(found.companies) ||
-          !Array.isArray(found.changes)
-        ) {
-          throw new Error('Unexpected search index');
-        }
-        onIndex(found as Index);
+        return response.json();
       })
+      .then(onIndex)
       .catch(() => {
-        // The full-wall form still works while suggestions are unavailable.
         loading = undefined;
       }));
 }

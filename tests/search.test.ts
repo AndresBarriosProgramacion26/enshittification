@@ -65,21 +65,19 @@ describe('search index loading', () => {
     expect(request).toHaveBeenCalledTimes(2);
   });
 
-  it('also retries after a non-OK response, malformed JSON, or unexpected JSON shape', async () => {
+  it('also retries after a non-OK response or malformed JSON', async () => {
     const request = vi
       .fn<() => Promise<Response>>()
       .mockResolvedValueOnce(Response.json(index, { status: 500 }))
       .mockResolvedValueOnce(new Response('{'))
-      .mockResolvedValueOnce(Response.json({ message: 'Not an index' }))
       .mockResolvedValueOnce(Response.json(index));
     const receive = vi.fn();
     const load = createSearchIndexLoader(receive, request);
     await load();
     await load();
-    await load();
     expect(receive).not.toHaveBeenCalled();
     await load();
     expect(receive).toHaveBeenCalledExactlyOnceWith(index);
-    expect(request).toHaveBeenCalledTimes(4);
+    expect(request).toHaveBeenCalledTimes(3);
   });
 });
