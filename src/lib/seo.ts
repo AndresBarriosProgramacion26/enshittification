@@ -31,6 +31,20 @@ export function topKinds(changes: Entry[], count = 3) {
     .map(([category]) => nouns[category][0]);
 }
 
+// Metadata shows at most three names; the page keeps its complete service list.
+export function metadataServiceNames(
+  changes: Pick<Entry, 'serviceName'>[],
+  services: string[] = []
+) {
+  const counts = new Map(services.map((name) => [name, 0]));
+  for (const { serviceName } of changes)
+    counts.set(serviceName, (counts.get(serviceName) ?? 0) + 1);
+  const ranked = [...counts].sort((a, b) => b[1] - a[1]);
+  const names = ranked.slice(0, 3).map(([name]) => name);
+  if (ranked.length > names.length) names.push(`${ranked.length - names.length} more`);
+  return listOf(names);
+}
+
 export const firstYear = (changes: Entry[]) => Math.min(...changes.map(({ date }) => yearOf(date)));
 
 export function serviceTitle(service: Service) {

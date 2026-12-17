@@ -57,6 +57,7 @@
   }
 
   .sort {
+    min-inline-size: 0;
     margin: 0;
     padding: 0;
     border: 0;
@@ -97,6 +98,16 @@
     & input:focus-visible + span {
       outline: 3px solid var(--focus);
       outline-offset: 2px;
+    }
+  }
+  @media (width < 22rem) {
+    .sort {
+      flex-wrap: wrap;
+      row-gap: var(--space-2);
+
+      & label + label {
+        margin-left: 0;
+      }
     }
   }
 </style>
