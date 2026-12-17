@@ -205,4 +205,13 @@
       }
     }
   }
+  @container wall (width < 21rem) {
+    .ticks li:not(:nth-child(4n + 1)) {
+      border-left-color: transparent;
+
+      & b {
+        visibility: hidden;
+      }
+    }
+  }
 </style>
